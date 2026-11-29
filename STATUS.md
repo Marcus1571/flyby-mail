@@ -1,8 +1,10 @@
 # STATUS — FlyBy for Mail
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-11-29_
 
 ## Where things stand
+
+**2026-11-29 — backend image hardening (0.3.3):** trivy (fixable set) flagged 2 HIGH in the claim service's image (libzstd1, zlib1g — Debian fixes published after the base was built). `backend/Dockerfile` now runs `apt-get upgrade` at build; no server behaviour change, 5 tests pass. Rebuilt and redeployed on the VPS the same day; rescan clean.
 
 - **History restarted 2026-11-27** (operator: "clean everything"): the GitHub repo was deleted and recreated with one commit
   and one release (v0.3.1, same DMG at the same URL, so Sparkle updates keep working). The full history (61 commits) and

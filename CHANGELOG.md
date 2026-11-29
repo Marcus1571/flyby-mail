@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.3
+
+**Backend hardening: Debian security fixes applied at build time.** trivy's fixable set flagged 2 HIGH in the
+claim service's image (`libzstd1` CVE-2026-124851, `zlib1g` CVE-2026-85091 — fixes published after the
+python:3.12-slim base was built).
+
+- `backend/Dockerfile` (build only): `apt-get update && apt-get -y upgrade` before the user setup, so every
+  `docker compose up -d --build` picks up fresh Debian fixes. No server behaviour change; `test_server` unchanged (5 tests).
+
 ## 0.3.2
 
 **Fix: reminder mails no longer pile up in Sent.** Found by the operator on 2026-11-27: every "FlyBy: nobody replied to …" reminder appeared in the Yahoo Sent folder next to the
